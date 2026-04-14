@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K Drama – Hindi Dubbed Movies & Dramas</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pink:#ff6eb4;
+  --pink2:#ff9ecb;
+  --purple:#c084fc;
+  --peach:#ffb347;
+  --bg:#fff0f7;
+  --bg2:#fce4f3;
+  --card:#fff;
+  --border:#fbc8e8;
+  --text:#4a2040;
+  --muted:#b07090;
+  --gold:#ffb347;
+  --accent:#a855f7;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Quicksand',sans-serif;
+  min-height:100vh;overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 10% 20%,rgba(255,110,180,0.12) 0%,transparent 40%),
+    radial-gradient(circle at 90% 80%,rgba(192,132,252,0.12) 0%,transparent 40%);
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--pink);border-radius:5px}
+
+/* ===== FLOATING BUBBLES BG ===== */
+body::before{
+  content:'🌸 ✨ 💕 🎀 ⭐ 🌟 💖 🎬 🌸 ✨ 💫 🎀';
+  position:fixed;top:0;left:0;right:0;
+  font-size:18px;letter-spacing:30px;
+  opacity:0.06;pointer-events:none;z-index:0;
+  white-space:nowrap;overflow:hidden;
+  animation:drift 20s linear infinite;
+}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none;position:relative;z-index:1}
+.page.active{display:block}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(255,240,247,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:2px solid var(--border);
+  padding:0 18px;height:62px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 4px 20px rgba(255,110,180,0.12);
+}
+.logo{
+  font-family:'Pacifico',cursive;
+  font-size:22px;letter-spacing:0px;
+  color:var(--pink);cursor:pointer;flex-shrink:0;
+  text-shadow:0 2px 8px rgba(255,110,180,0.3);
+}
+.logo span{color:var(--purple)}
+.nav-links{display:flex;gap:16px;align-items:center;margin-left:4px}
+.nav-links a{
+  color:var(--muted);font-size:12px;font-weight:700;
+  letter-spacing:.5px;
+  cursor:pointer;transition:.2s;text-decoration:none;
+  padding:4px 12px;border-radius:20px;
+}
+.nav-links a:hover{color:var(--pink);background:rgba(255,110,180,0.1)}
+.nav-search{
+  margin-left:auto;
+  display:flex;
+  background:#fff;
+  border:2px solid var(--border);
+  border-radius:30px;overflow:hidden;
+  transition:.3s;max-width:260px;flex:1;
+  box-shadow:0 2px 10px rgba(255,110,180,0.1);
+}
+.nav-search:focus-within{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,110,180,0.15)}
+.nav-search input{
+  flex:1;background:transparent;border:none;outline:none;
+  color:var(--text);font-family:'Quicksand',sans-serif;font-size:13px;font-weight:600;
+  padding:9px 14px;min-width:0;
+}
+.nav-search input::placeholder{color:var(--muted)}
+.nav-search button{
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  border:none;color:#fff;
+  font-size:16px;padding:0 16px;cursor:pointer;transition:.2s;
+}
+.nav-search button:hover{opacity:.85}
+.back-btn{
+  background:rgba(255,110,180,0.1);
+  border:2px solid var(--border);
+  color:var(--pink);font-size:16px;
+  width:36px;height:36px;border-radius:50%;
+  cursor:pointer;transition:.2s;flex-shrink:0;
+  display:none;align-items:center;justify-content:center;font-weight:700;
+}
+.insta-btn{
+  flex-shrink:0;
+  background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  border:none;color:#fff;
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.2s;
+  box-shadow:0 3px 12px rgba(220,39,67,0.4);
+  text-decoration:none;flex-shrink:0;
+}
+.insta-btn:hover{transform:scale(1.12);box-shadow:0 5px 18px rgba(220,39,67,0.5)}
+.insta-btn svg{width:20px;height:20px;fill:#fff}
+
+/* ===== HERO ===== */
+.hero{
+  padding:80px 20px 28px;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%,rgba(255,110,180,0.2) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 50% at 90% 90%,rgba(192,132,252,0.18) 0%,transparent 60%),
+    var(--bg);
+  text-align:center;position:relative;overflow:hidden;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,rgba(255,110,180,0.15),rgba(192,132,252,0.15));
+  border:2px solid rgba(255,110,180,0.3);
+  color:var(--pink);font-size:12px;font-weight:700;
+  letter-spacing:1px;
+  padding:8px 20px;border-radius:30px;margin-bottom:24px;
+  box-shadow:0 4px 16px rgba(255,110,180,0.15);
+}
+
+/* ===== NETFLIX COVERFLOW SLIDER ===== */
+.hero-slider{
+  position:relative;
+  width:100%;
+  margin:0 auto 8px;
+  padding:0 0 10px;
+  /* overflow hidden so side cards clip at edges */
+  overflow:hidden;
+}
+
+.slider-viewport{
+  position:relative;
+  width:100%;
+  height:220px;
+}
+
+.slider-track{
+  position:absolute;
+  inset:0;
+  /* perspective ON the track for true 3D */
+  perspective:900px;
+  perspective-origin:50% 45%;
+}
+
+/* ── Base slide ── */
+.hero-slide{
+  position:absolute;
+  top:0; left:0; right:0; bottom:0;
+  border-radius:20px;
+  overflow:hidden;
+  cursor:pointer;
+  will-change:transform,opacity,filter;
+  transition:
+    transform  0.72s cubic-bezier(0.22,1,0.36,1),
+    opacity    0.72s cubic-bezier(0.22,1,0.36,1),
+    filter     0.72s ease,
+    box-shadow 0.72s ease;
+  /* default: hidden */
+  transform:translateX(120%) scale(0.55) rotateY(-35deg);
+  opacity:0;
+  filter:brightness(0.3) blur(4px);
+  pointer-events:none;
+  z-index:1;
+}
+
+/* ── ACTIVE – center hero ── */
+.hero-slide.s-active{
+  transform:translateX(0%) scale(1) rotateY(0deg);
+  opacity:1;
+  filter:brightness(1) blur(0px);
+  box-shadow:
+    0 32px 80px rgba(255,110,180,0.5),
+    0  0  0 3px rgba(255,110,180,0.3);
+  pointer-events:auto;
+  z-index:10;
+}
+
+/* ── NEXT +1 ── */
+.hero-slide.s-next1{
+  transform:translateX(58%) scale(0.78) rotateY(-22deg);
+  opacity:0.75;
+  filter:brightness(0.55) blur(0.5px);
+  box-shadow:0 14px 40px rgba(0,0,0,0.4);
+  pointer-events:auto;
+  z-index:6;
+}
+
+/* ── PREV -1 ── */
+.hero-slide.s-prev1{
+  transform:translateX(-58%) scale(0.78) rotateY(22deg);
+  opacity:0.75;
+  filter:brightness(0.55) blur(0.5px);
+  box-shadow:0 14px 40px rgba(0,0,0,0.4);
+  pointer-events:auto;
+  z-index:6;
+}
+
+/* ── NEXT +2 ── */
+.hero-slide.s-next2{
+  transform:translateX(95%) scale(0.58) rotateY(-34deg);
+  opacity:0.35;
+  filter:brightness(0.35) blur(2px);
+  pointer-events:none;
+  z-index:3;
+}
+
+/* ── PREV -2 ── */
+.hero-slide.s-prev2{
+  transform:translateX(-95%) scale(0.58) rotateY(34deg);
+  opacity:0.35;
+  filter:brightness(0.35) blur(2px);
+  pointer-events:none;
+  z-index:3;
+}
+
+/* image fills slide */
+.hero-slide img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  pointer-events:none;
+}
+.hero-slide.s-active img{
+  animation:kb 9s ease-out forwards;
+}
+@keyframes kb{0%{transform:scale(1.07)}100%{transform:scale(1)}}
+
+/* dark edge vignettes on side slides */
+.hero-slide.s-next1::after,
+.hero-slide.s-prev1::after{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:20px;
+}
+.hero-slide.s-next1::after{
+  background:linear-gradient(to left,rgba(20,5,15,0.65) 0%,transparent 55%);
+}
+.hero-slide.s-prev1::after{
+  background:linear-gradient(to right,rgba(20,5,15,0.65) 0%,transparent 55%);
+}
+
+/* ── OVERLAY (title + play) ── */
+.hero-slide-overlay{
+  position:absolute;inset:0;z-index:5;
+  background:linear-gradient(
+    to top,
+    rgba(30,8,22,0.94) 0%,
+    rgba(255,110,180,0.18) 52%,
+    transparent 100%
+  );
+  display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:flex-end;
+  padding:26px 32px;
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity 0.45s ease 0.28s, transform 0.45s ease 0.28s;
+  pointer-events:none;
+}
+.hero-slide.s-active .hero-slide-overlay{
+  opacity:1;transform:translateY(0);pointer-events:auto;
+}
+
+.hero-slide-title{
+  font-family:'Pacifico',cursive;
+  font-size:clamp(14px,3.2vw,26px);
+  color:#fff;
+  text-shadow:0 3px 16px rgba(0,0,0,0.75);
+  line-height:1.3;max-width:82%;text-align:left;
+  margin-bottom:12px;
+  transform:translateY(18px);opacity:0;
+  transition:transform 0.45s ease 0.38s, opacity 0.45s ease 0.38s;
+}
+.hero-slide.s-active .hero-slide-title{transform:translateY(0);opacity:1;}
+
+.hero-slide-meta{
+  display:flex;align-items:center;gap:10px;width:100%;
+  transform:translateY(12px);opacity:0;
+  transition:transform 0.45s ease 0.48s, opacity 0.45s ease 0.48s;
+}
+.hero-slide.s-active .hero-slide-meta{transform:translateY(0);opacity:1;}
+
+.hero-slide-badge{
+  background:rgba(255,110,180,0.9);
+  color:#fff;font-size:10px;font-weight:700;
+  padding:5px 12px;border-radius:20px;letter-spacing:1px;
+  backdrop-filter:blur(8px);flex-shrink:0;
+}
+.hero-slide-badge.hd{background:linear-gradient(135deg,#ffb347,#ff8c00);}
+
+.hero-slide-play{
+  background:#fff;border:none;color:var(--pink);
+  font-family:'Quicksand',sans-serif;font-weight:700;font-size:13px;
+  padding:9px 20px 9px 15px;border-radius:30px;cursor:pointer;
+  transition:all 0.28s ease;
+  display:flex;align-items:center;gap:7px;
+  box-shadow:0 4px 18px rgba(255,110,180,0.45);
+  margin-left:auto;flex-shrink:0;
+}
+.hero-slide-play:hover{
+  transform:scale(1.07);background:var(--pink);color:#fff;
+  box-shadow:0 8px 28px rgba(255,110,180,0.65);
+}
+.hero-slide-play:hover svg{fill:#fff;}
+.hero-slide-play svg{width:16px;height:16px;fill:var(--pink);transition:fill 0.25s;}
+
+/* ── DOTS ── */
+.slider-dots{
+  display:flex;gap:7px;justify-content:center;
+  margin-top:14px;position:relative;z-index:10;
+}
+.slider-dot{
+  width:28px;height:4px;border-radius:2px;
+  background:rgba(255,110,180,0.2);cursor:pointer;
+  border:none;padding:0;position:relative;overflow:hidden;
+  transition:width 0.3s ease;
+}
+.slider-dot::after{
+  content:'';position:absolute;left:0;top:0;height:100%;width:0;
+  background:linear-gradient(90deg,var(--pink),var(--purple));
+}
+.slider-dot.active{width:48px;}
+.slider-dot.active::after{width:100%;animation:sdprog 3.5s linear forwards;}
+@keyframes sdprog{from{width:0}to{width:100%}}
+
+/* ── ARROWS ── */
+.slider-arrow{
+  position:absolute;top:50%;
+  transform:translateY(-55%);
+  z-index:40;
+  background:rgba(255,255,255,0.1);
+  border:2px solid rgba(255,255,255,0.25);
+  color:#fff;font-size:24px;font-weight:900;
+  width:48px;height:48px;border-radius:50%;
+  cursor:pointer;transition:all 0.28s ease;
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(14px);
+  opacity:0;
+  line-height:1;
+}
+.hero-slider:hover .slider-arrow{opacity:1;}
+.slider-arrow:hover{
+  opacity:1;
+  background:var(--pink);
+  border-color:var(--pink);
+  transform:translateY(-55%) scale(1.12);
+  box-shadow:0 6px 24px rgba(255,110,180,0.55);
+}
+.slider-arrow.prev{left:10px;}
+.slider-arrow.next{right:10px;}
+
+/* ── MOBILE ── */
+body.is-mobile .slider-viewport{height:195px;}
+body.is-mobile .hero-slide.s-next1{transform:translateX(52%) scale(0.72) rotateY(-18deg);}
+body.is-mobile .hero-slide.s-prev1{transform:translateX(-52%) scale(0.72) rotateY(18deg);}
+body.is-mobile .hero-slide.s-next2,
+body.is-mobile .hero-slide.s-prev2{opacity:0;pointer-events:none;}
+body.is-mobile .hero-slide-overlay{padding:16px 16px;}
+body.is-mobile .hero-slide-title{font-size:13px;max-width:100%;}
+body.is-mobile .hero-slide-play{font-size:11px;padding:7px 13px;}
+body.is-mobile .slider-arrow{
+  width:36px;height:36px;font-size:18px;
+  opacity:0.92;
+  background:rgba(255,110,180,0.85);
+  border-color:transparent;
+}
+body.is-mobile .slider-arrow.prev{left:4px;}
+body.is-mobile .slider-arrow.next{right:4px;}
+
+/* ── PC wider ── */
+body.is-pc .slider-viewport{height:320px;}
+body.is-pc .hero-slide.s-next1{transform:translateX(54%) scale(0.8) rotateY(-20deg);}
+body.is-pc .hero-slide.s-prev1{transform:translateX(-54%) scale(0.8) rotateY(20deg);}
+body.is-pc .hero-slide.s-next2{transform:translateX(92%) scale(0.6) rotateY(-32deg);}
+body.is-pc .hero-slide.s-prev2{transform:translateX(-92%) scale(0.6) rotateY(32deg);}
+
+.hero p{
+  color:var(--muted);font-size:clamp(13px,3vw,16px);font-weight:600;
+  max-width:440px;margin:20px auto 36px;line-height:1.7;
+}
+.hero-search{
+  display:flex;
+  background:#fff;
+  border:2.5px solid var(--border);
+  border-radius:50px;overflow:hidden;
+  width:100%;max-width:540px;
+  transition:.35s;
+  box-shadow:0 8px 32px rgba(255,110,180,0.18);
+}
+.hero-search:focus-within{
+  border-color:var(--pink);
+  box-shadow:0 0 0 4px rgba(255,110,180,0.15),0 8px 32px rgba(255,110,180,0.2);
+}
+.hero-search input{
+  flex:1;background:transparent;border:none;outline:none;
+  color:var(--text);font-family:'Quicksand',sans-serif;font-size:15px;font-weight:600;
+  padding:15px 22px;
+}
+.hero-search input::placeholder{color:var(--muted)}
+.hero-search button{
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  border:none;color:#fff;
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:14px;letter-spacing:.5px;
+  padding:0 26px;cursor:pointer;transition:.2s;white-space:nowrap;
+  border-radius:0 50px 50px 0;
+}
+.hero-search button:hover{opacity:.88;transform:scale(1.02)}
+.hero-search button:active{transform:scale(0.97)}
+.stats{
+  display:flex;gap:28px;margin-top:44px;flex-wrap:wrap;justify-content:center;
+}
+.stat{
+  text-align:center;
+  background:#fff;
+  border:2px solid var(--border);
+  border-radius:20px;
+  padding:14px 22px;
+  box-shadow:0 4px 16px rgba(255,110,180,0.1);
+  transition:.3s;
+}
+.stat:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(255,110,180,0.18)}
+.stat-num{
+  font-family:'Pacifico',cursive;
+  font-size:24px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.5px;margin-top:2px}
+
+/* ===== SECTIONS ===== */
+.section{padding:36px 18px 16px}
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;
+}
+.section-title{
+  font-family:'Pacifico',cursive;font-size:20px;color:var(--text);
+  display:flex;align-items:center;gap:10px;
+}
+.section-title::before{
+  content:'';display:inline-block;width:5px;height:22px;
+  background:linear-gradient(to bottom,var(--pink),var(--purple));
+  border-radius:3px;
+}
+.see-all{
+  color:var(--pink);font-size:12px;font-weight:700;
+  cursor:pointer;letter-spacing:.5px;transition:.2s;
+  padding:5px 14px;border:2px solid var(--border);
+  border-radius:20px;background:#fff;
+}
+.see-all:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+
+/* ===== CATS ===== */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;flex-wrap:nowrap;margin-bottom:4px}
+.cats::-webkit-scrollbar{height:3px}
+.cats::-webkit-scrollbar-thumb{background:var(--pink);border-radius:3px}
+.cat-btn{
+  flex-shrink:0;
+  background:#fff;border:2px solid var(--border);
+  color:var(--muted);font-family:'Quicksand',sans-serif;
+  font-size:12px;font-weight:700;
+  padding:8px 18px;border-radius:30px;cursor:pointer;transition:.25s;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(255,110,180,0.08);
+}
+.cat-btn:hover{border-color:var(--pink);color:var(--pink);transform:translateY(-2px)}
+.cat-btn.active{
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  border-color:transparent;color:#fff;
+  box-shadow:0 4px 14px rgba(255,110,180,0.35);
+  transform:translateY(-2px);
+}
+
+/* ===== GRID ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+
+/* ===== CARD ===== */
+.card{
+  background:var(--card);
+  border-radius:20px;overflow:hidden;cursor:pointer;
+  border:2px solid var(--border);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s,border-color .28s;
+  box-shadow:0 4px 16px rgba(255,110,180,0.08);
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.03);
+  border-color:var(--pink);
+  box-shadow:0 16px 40px rgba(255,110,180,0.25);
+}
+.card-thumb{position:relative;aspect-ratio:2/3;overflow:hidden}
+.card-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .card-thumb img{transform:scale(1.1)}
+.card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(255,110,180,0.75) 0%,rgba(192,132,252,0.2) 50%,transparent 75%);
+  opacity:0;transition:.3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.card:hover .card-overlay{opacity:1}
+.play-btn{
+  width:52px;height:52px;
+  background:rgba(255,255,255,0.95);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  transform:scale(0.6);transition:.28s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 4px 20px rgba(255,110,180,0.4);
+}
+.card:hover .play-btn{transform:scale(1)}
+.play-btn svg{width:20px;height:20px;fill:var(--pink);margin-left:3px}
+.badge-hd{
+  position:absolute;top:8px;right:8px;
+  background:linear-gradient(135deg,#ffb347,#ff8c00);
+  color:#fff;
+  font-size:9px;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:.5px;
+  box-shadow:0 2px 8px rgba(255,140,0,0.3);
+}
+.badge-new{
+  position:absolute;top:8px;left:8px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:#fff;
+  font-size:9px;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:.5px;
+  box-shadow:0 2px 8px rgba(255,110,180,0.4);
+}
+.card-info{padding:10px 12px 13px;background:#fff}
+.card-title{
+  font-size:12px;font-weight:700;color:var(--text);line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-meta{font-size:10px;color:var(--muted);margin-top:4px;font-weight:600}
+
+/* ===== SKELETON ===== */
+.skeleton{
+  background:linear-gradient(90deg,#fce4f3 25%,#ffe0f5 50%,#fce4f3 75%);
+  background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:10px;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skel-thumb{aspect-ratio:2/3}
+.skel-line{height:11px;border-radius:6px;margin-top:7px}
+.skel-line.short{width:55%}
+
+/* ===== SEARCH PAGE ===== */
+.search-page-body{padding:76px 18px 40px}
+.result-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;flex-wrap:wrap;gap:8px;
+}
+.result-title{font-family:'Pacifico',cursive;font-size:20px;color:var(--text)}
+.result-count{font-size:12px;color:var(--muted);margin-top:3px;font-weight:600}
+.filters{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:6px}
+.filters::-webkit-scrollbar{height:3px}
+.filters::-webkit-scrollbar-thumb{background:var(--pink);border-radius:3px}
+.filter-btn{
+  flex-shrink:0;background:#fff;border:2px solid var(--border);
+  color:var(--muted);font-family:'Quicksand',sans-serif;
+  font-size:11px;font-weight:700;padding:7px 16px;border-radius:30px;cursor:pointer;transition:.25s;
+}
+.filter-btn:hover{border-color:var(--pink);color:var(--pink)}
+.filter-btn.active{
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  border-color:transparent;color:#fff;
+  box-shadow:0 4px 14px rgba(255,110,180,0.3);
+}
+.load-more{
+  display:block;margin:28px auto 0;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  border:none;
+  color:#fff;font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:14px;
+  padding:14px 40px;border-radius:50px;cursor:pointer;transition:.25s;
+  box-shadow:0 6px 20px rgba(255,110,180,0.3);
+}
+.load-more:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(255,110,180,0.4)}
+.spinner-wrap{text-align:center;padding:30px;display:none}
+.spinner{
+  display:inline-block;width:40px;height:40px;
+  border:3px solid var(--border);border-top-color:var(--pink);
+  border-radius:50%;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== PLAYER PAGE ===== */
+.player-page-body{padding-top:62px}
+.player-section{background:#1a0a12;border-bottom:3px solid var(--border)}
+.player-container{position:relative;width:100%;padding-bottom:56.25%;background:#1a0a12}
+.player-container iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.info-section{max-width:1000px;margin:0 auto;padding:20px 18px 0}
+.video-title{
+  font-family:'Pacifico',cursive;
+  font-size:clamp(17px,4.5vw,26px);color:var(--text);line-height:1.3;
+}
+.video-meta{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.meta-badge{
+  background:#fff;border:2px solid var(--border);
+  color:var(--muted);font-size:11px;font-weight:700;
+  padding:5px 14px;border-radius:20px;letter-spacing:.3px;
+}
+.meta-badge.red{
+  background:linear-gradient(135deg,rgba(255,110,180,0.12),rgba(192,132,252,0.12));
+  border-color:rgba(255,110,180,0.4);color:var(--pink);
+}
+.share-btn{
+  margin-left:auto;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  border:none;color:#fff;font-family:'Quicksand',sans-serif;
+  font-size:12px;font-weight:700;
+  padding:8px 18px;border-radius:20px;cursor:pointer;transition:.2s;
+  display:flex;align-items:center;gap:6px;
+  box-shadow:0 4px 14px rgba(255,110,180,0.3);
+}
+.share-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,110,180,0.4)}
+.fs-tip{
+  background:rgba(255,110,180,0.07);border:2px solid rgba(255,110,180,0.18);
+  color:var(--muted);font-size:12px;font-weight:600;
+  padding:10px 14px;border-radius:14px;margin-top:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.divider{max-width:1000px;margin:20px auto;height:2px;background:linear-gradient(to right,var(--border),transparent)}
+.related-section{max-width:1000px;margin:0 auto;padding:0 18px 40px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+
+/* ===== EMPTY ===== */
+.empty{text-align:center;padding:60px 20px;color:var(--muted);grid-column:1/-1}
+.empty-icon{font-size:56px;margin-bottom:14px}
+.empty h3{font-size:18px;color:var(--text);margin-bottom:8px;font-family:'Pacifico',cursive}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:#fff;padding:12px 28px;border-radius:30px;
+  font-size:13px;font-weight:700;z-index:9999;
+  transition:.35s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;
+  box-shadow:0 8px 28px rgba(255,110,180,0.4);white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;padding:40px 20px;
+  border-top:2px solid var(--border);margin-top:30px;
+  color:var(--muted);font-size:12px;font-weight:600;
+  background:linear-gradient(to top,rgba(255,110,180,0.05),transparent);
+}
+.logo-f{font-family:'Pacifico',cursive;font-size:20px;color:var(--pink);margin-bottom:8px}
+.logo-f span{color:var(--purple)}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .45s ease both}
+
+/* ===== THUMBNAIL FIX ===== */
+.card-thumb img{object-position:center top}
+
+/* ===== MOBILE AUTO MODE ===== */
+body.is-mobile .nav-links{display:none!important}
+body.is-mobile .nav-search{max-width:none!important}
+body.is-mobile nav{padding:0 12px!important;gap:8px!important}
+body.is-mobile .logo{font-size:19px!important}
+body.is-mobile .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;gap:10px!important}
+body.is-mobile .section{padding:22px 12px 8px!important}
+body.is-mobile .related-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:10px!important}
+body.is-mobile .search-page-body{padding:68px 12px 28px!important}
+body.is-mobile .info-section,body.is-mobile .related-section{padding-left:12px!important;padding-right:12px!important}
+body.is-mobile .hero{padding:74px 14px 34px!important}
+body.is-mobile .stats{gap:10px!important}
+body.is-mobile .stat{padding:10px 12px!important}
+body.is-mobile .hero-slider{aspect-ratio:16/9}
+
+/* ===== PC AUTO MODE ===== */
+body.is-pc .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+body.is-pc .related-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+body.is-pc .section{padding:44px 40px 18px}
+body.is-pc .search-page-body{padding:84px 40px 40px}
+body.is-pc .info-section,body.is-pc .related-section{padding-left:40px;padding-right:40px}
+body.is-pc nav{padding:0 32px}
+
+/* FALLBACK */
+@media(max-width:520px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .section{padding:22px 12px 8px}
+  .nav-links{display:none}
+  .hero-slider{aspect-ratio:16/9}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav id="navbar">
+  <div class="logo" onclick="navigate('home')">K <span>Drama</span></div>
+  <div class="nav-links" id="navLinks">
+    <a onclick="navigate('home')">Home</a>
+    <a onclick="startSearch('hindi dubbed movie full')">Movies</a>
+    <a onclick="startSearch('hindi dubbed drama series')">Dramas</a>
+  </div>
+  <div class="nav-search">
+    <input type="text" id="navSearchInput" placeholder="Search..." onkeydown="if(event.key==='Enter')navSearch()">
+    <button onclick="navSearch()">🔍</button>
+  </div>
+  <a class="insta-btn" href="https://www.instagram.com/___ayu_____12?igsh=bGp5dGIweDB3cWJr" target="_blank" title="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+  </a>
+</nav>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================ -->
+<!-- PAGE: HOME -->
+<!-- ============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">🎬 Free HD Streaming</div>
+
+    <!-- ===== NETFLIX STYLE HERO SLIDER ===== -->
+    <div class="hero-slider" id="heroSlider">
+      <div class="slider-viewport">
+        <div class="slider-track" id="sliderTrack">
+          <!-- Slides injected by JS -->
+        </div>
+      </div>
+      <button class="slider-arrow prev" onclick="sliderPrev()">&#8249;</button>
+      <button class="slider-arrow next" onclick="sliderNext()">&#8250;</button>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+    <!-- ========================= -->
+
+    <p>Apni pasandida movies aur dramas Hindi mein dekhein — bilkul free, bilkul HD</p>
+  </section>
+
+  <!-- CATEGORIES -->
+  <div class="section" style="padding-bottom:0">
+    <div class="cats">
+      <button class="cat-btn active" onclick="filterHome(this,'hindi dubbed movie full')">🎬 All</button>
+      <button class="cat-btn" onclick="filterHome(this,'bollywood movie hindi')">🇮🇳 Bollywood</button>
+      <button class="cat-btn" onclick="filterHome(this,'action movie hindi dubbed')">💥 Action</button>
+      <button class="cat-btn" onclick="filterHome(this,'romantic movie hindi dubbed')">❤️ Romance</button>
+      <button class="cat-btn" onclick="filterHome(this,'comedy movie hindi dubbed')">😂 Comedy</button>
+      <button class="cat-btn" onclick="filterHome(this,'thriller movie hindi dubbed')">🔥 Thriller</button>
+      <button class="cat-btn" onclick="filterHome(this,'south indian movie hindi dubbed')">🌟 South</button>
+      <button class="cat-btn" onclick="filterHome(this,'korean drama hindi dubbed')">🇰🇷 K-Drama</button>
+      <button class="cat-btn" onclick="filterHome(this,'horror movie hindi dubbed')">👻 Horror</button>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Featured Movies</div>
+      <span class="see-all" onclick="startSearch('hindi dubbed movie full')">See All →</span>
+    </div>
+    <div class="grid" id="featuredGrid"></div>
+  </div>
+
+  <!-- AD UNIT - between Featured and Dramas -->
+  <div style="text-align:center;padding:10px 18px">
+    <div id="container-8bd2d04beeb1663405ba62da77e6d12d"></div>
+  </div>
+
+  <!-- DRAMAS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Popular Dramas</div>
+      <span class="see-all" onclick="startSearch('hindi dubbed drama series')">See All →</span>
+    </div>
+    <div class="grid" id="dramaGrid"></div>
+  </div>
+
+  <!-- ACTION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Action & Thriller</div>
+      <span class="see-all" onclick="startSearch('action thriller movie hindi dubbed')">See All →</span>
+    </div>
+    <div class="grid" id="actionGrid"></div>
+  </div>
+
+  <!-- SOUTH -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">South Indian Hits</div>
+      <span class="see-all" onclick="startSearch('south indian hindi dubbed movie full')">See All →</span>
+    </div>
+    <div class="grid" id="southGrid"></div>
+  </div>
+
+  <footer>
+    <div class="logo-f">K <span>Drama</span></div>
+    <p>© 2024 K Drama. Sabhi content third-party platforms se stream hota hai.</p>
+    <p style="margin-top:14px;font-family:'Pacifico',cursive;font-size:15px;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+      ✨ Website Designed by Aayush ✨
+    </p>
+  </footer>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: SEARCH RESULTS -->
+<!-- ============================================================ -->
+<div class="page" id="page-search">
+  <div class="search-page-body">
+    <div class="result-header">
+      <div>
+        <div class="result-title" id="resultTitle">Results</div>
+        <div class="result-count" id="resultCount"></div>
+      </div>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter(this,'')">All</button>
+      <button class="filter-btn" onclick="setFilter(this,'movie')">Movies</button>
+      <button class="filter-btn" onclick="setFilter(this,'drama')">Dramas</button>
+      <button class="filter-btn" onclick="setFilter(this,'action')">Action</button>
+      <button class="filter-btn" onclick="setFilter(this,'romantic')">Romance</button>
+      <button class="filter-btn" onclick="setFilter(this,'comedy')">Comedy</button>
+      <button class="filter-btn" onclick="setFilter(this,'thriller')">Thriller</button>
+    </div>
+    <div class="grid" id="searchGrid"></div>
+    <div class="spinner-wrap" id="spinnerWrap"><div class="spinner"></div></div>
+    <button class="load-more" id="loadMoreBtn" onclick="loadMore()" style="display:none">⬇ Aur Load Karein</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: PLAYER -->
+<!-- ============================================================ -->
+<div class="page" id="page-player">
+  <div class="player-page-body">
+    <div class="player-section">
+      <div class="player-container">
+        <iframe id="playerFrame" allowfullscreen allow="autoplay; fullscreen" src="about:blank"></iframe>
+      </div>
+    </div>
+    <div class="info-section">
+      <div class="video-title" id="videoTitle">Loading...</div>
+      <div class="video-meta">
+        <span class="meta-badge red">🔴 Streaming</span>
+        <span class="meta-badge">Hindi</span>
+        <span class="meta-badge">HD Quality</span>
+        <button class="share-btn" onclick="shareVideo()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+          Share
+        </button>
+      </div>
+      <div class="fs-tip">💡 <span>Better experience ke liye phone rotate karein ya fullscreen mein dekhein</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="related-section">
+      <div class="section-title" style="margin-bottom:14px">Aur Videos Dekhein</div>
+      <div class="related-grid" id="relatedGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT -->
+<!-- ============================================================ -->
+<script>
+const API = 'https://api.dailymotion.com/videos';
+
+// ===== AUTO DEVICE DETECT =====
+(function detectDevice(){
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+    || window.innerWidth <= 600;
+  document.body.classList.add(isMobile ? 'is-mobile' : 'is-pc');
+})();
+
+// ===== PAGE STATE =====
+let current_page = 'home';
+let search_query = '';
+let search_page = 1;
+let search_filter = '';
+let search_total = [];
+let current_video_id = '';
+let current_video_title = '';
+
+// ===== BROWSER HISTORY (phone back button support) =====
+history.replaceState({page:'home'}, '', '#home');
+
+window.addEventListener('popstate', function(e){
+  const page = (e.state && e.state.page) ? e.state.page : 'home';
+  showPage(page, false);
+});
+
+// ===== PAGE ROUTER =====
+function showPage(name, pushState=true){
+  current_page = name;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if(pushState){
+    history.pushState({page:name}, '', '#'+name);
+  }
+  if(name !== 'player'){
+    document.getElementById('playerFrame').src = 'about:blank';
+  }
+}
+
+function navigate(page){
+  showPage(page, true);
+}
+
+// ===== SEARCH =====
+function navSearch(){
+  const q = document.getElementById('navSearchInput').value.trim();
+  if(!q){showToast('Kuch toh likhein 😊');return;}
+  startSearch(q);
+}
+
+function startSearch(q){
+  search_query = q;
+  search_page = 1;
+  search_filter = '';
+  search_total = [];
+  document.getElementById('searchGrid').innerHTML = '';
+  document.getElementById('resultTitle').textContent = `"${q}" ke Results`;
+  document.getElementById('resultCount').textContent = '';
+  document.getElementById('loadMoreBtn').style.display = 'none';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn')[0].classList.add('active');
+  document.getElementById('navSearchInput').value = q;
+  navigate('search');
+  fetchSearchVideos();
+}
+
+function setFilter(btn, filter){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  search_filter = filter;
+  search_page = 1;
+  search_total = [];
+  document.getElementById('searchGrid').innerHTML = '';
+  document.getElementById('loadMoreBtn').style.display = 'none';
+  fetchSearchVideos();
+}
+
+async function fetchSearchVideos(){
+  const grid = document.getElementById('searchGrid');
+  const spinner = document.getElementById('spinnerWrap');
+  if(search_page===1) grid.innerHTML = skeletons(12);
+  else spinner.style.display = 'block';
+
+  let q = search_query;
+  if(!q.toLowerCase().includes('hindi')) q += ' hindi dubbed';
+  if(search_filter) q += ' ' + search_filter;
+
+  try{
+    const url = `${API}?search=${encodeURIComponent(q)}&page=${search_page}&limit=30&fields=title,thumbnail_url,thumbnail_360_url,id,duration`;
+    const res = await fetch(url);
+    const data = await res.json();
+    const videos = (data.list||[])
+      .filter(v => v && v.id && v.title && v.duration >= 900 && (v.thumbnail_url || v.thumbnail_360_url))
+      .map(v => ({...v, thumbnail_url: v.thumbnail_url || v.thumbnail_360_url}));
+    if(search_page===1) grid.innerHTML='';
+    spinner.style.display='none';
+    if(!videos.length && search_page===1){
+      grid.innerHTML=`<div class="empty"><div class="empty-icon">🎬</div><h3>Koi result nahi mila</h3><p>Dusra keyword try karein</p></div>`;
+      return;
+    }
+    search_total.push(...videos);
+    renderCards(grid, videos);
+    document.getElementById('resultCount').textContent = `${search_total.length} results mile`;
+    document.getElementById('loadMoreBtn').style.display = data.has_more ? 'block' : 'none';
+  }catch(e){
+    spinner.style.display='none';
+    if(search_page===1) grid.innerHTML=`<div class="empty"><div class="empty-icon">⚠️</div><h3>Error aaya</h3><p>Reload karein</p></div>`;
+  }
+}
+
+function loadMore(){
+  search_page++;
+  fetchSearchVideos();
+}
+
+// ===== HOME GRIDS =====
+async function loadGrid(gridId, query, limit=12){
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = skeletons(limit);
+  try{
+    const url = `${API}?search=${encodeURIComponent(query)}&limit=${limit*2}&fields=title,thumbnail_url,thumbnail_360_url,id,duration`;
+    const res = await fetch(url);
+    const data = await res.json();
+    const videos = (data.list||[])
+      .filter(v => v && v.id && v.title && v.duration >= 1200 && (v.thumbnail_url || v.thumbnail_360_url))
+      .map(v => ({...v, thumbnail_url: v.thumbnail_url || v.thumbnail_360_url}))
+      .slice(0, limit);
+    grid.innerHTML='';
+    if(!videos.length){grid.innerHTML='<div class="empty"><div class="empty-icon">🎬</div><h3>Videos nahi mili</h3></div>';return;}
+    renderCards(grid, videos, true);
+  }catch(e){
+    grid.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><h3>Error, reload karein</h3></div>';
+  }
+}
+
+function filterHome(btn, query){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('featuredGrid').innerHTML='';
+  loadGrid('featuredGrid', query, 12);
+}
+
+// ===== RENDER CARDS =====
+function renderCards(grid, videos, showNew=false){
+  // Strict null safety filter
+  const safe = videos.filter(v => v && v.id && v.title && v.thumbnail_url && v.duration);
+  safe.forEach((v,i)=>{
+    const div = document.createElement('div');
+    div.className='card fade-up';
+    div.style.animationDelay=`${i*0.04}s`;
+    const thumb = v.thumbnail_url || '';
+    const title = (v.title||'').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const mins = v.duration ? Math.floor(v.duration/60) : '?';
+    div.innerHTML=`
+      <div class="card-thumb">
+        <img src="${thumb}" alt="" loading="lazy" onerror="this.style.display='none'">
+        <div class="card-overlay">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        </div>
+        <div class="badge-hd">HD</div>
+        ${showNew && i<3?'<div class="badge-new">NEW</div>':''}
+      </div>
+      <div class="card-info">
+        <div class="card-title">${title}</div>
+        <div class="card-meta">${mins} min • Hindi</div>
+      </div>`;
+    div.onclick=()=>openPlayer(v.id, v.title);
+    grid.appendChild(div);
+  });
+}
+
+// ===== PLAYER =====
+function openPlayer(id, title){
+  current_video_id = id;
+  current_video_title = title;
+  document.getElementById('playerFrame').src = `https://www.dailymotion.com/embed/video/${id}?autoplay=1&ui-logo=0`;
+  document.getElementById('videoTitle').textContent = title;
+  navigate('player');
+  loadRelated(title, id);
+}
+
+async function loadRelated(title, currentId){
+  const grid = document.getElementById('relatedGrid');
+  grid.innerHTML = skeletons(8);
+  const q = title.split(' ').slice(0,3).join(' ') + ' hindi dubbed';
+  try{
+    const url = `${API}?search=${encodeURIComponent(q)}&limit=20&fields=title,thumbnail_url,thumbnail_360_url,id,duration`;
+    const res = await fetch(url);
+    const data = await res.json();
+    const videos = (data.list||[])
+      .filter(v => v && v.id && v.title && v.id!==currentId && v.duration>=900 && (v.thumbnail_url||v.thumbnail_360_url))
+      .map(v => ({...v, thumbnail_url: v.thumbnail_url || v.thumbnail_360_url}))
+      .slice(0,10);
+    grid.innerHTML='';
+    if(!videos.length){grid.innerHTML='<p style="color:var(--muted);font-size:13px">Aur videos nahi mili</p>';return;}
+    videos.forEach((v,i)=>{
+      const div=document.createElement('div');
+      div.className='card fade-up';
+      div.style.animationDelay=`${i*0.05}s`;
+      div.innerHTML=`
+        <div class="card-thumb">
+          <img src="${v.thumbnail_url}" alt="" loading="lazy">
+          <div class="card-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="badge-hd">HD</div>
+        </div>
+        <div class="card-info">
+          <div class="card-title">${v.title}</div>
+          <div class="card-meta">${Math.floor(v.duration/60)} min</div>
+        </div>`;
+      div.onclick=()=>openPlayer(v.id, v.title);
+      grid.appendChild(div);
+    });
+  }catch(e){
+    grid.innerHTML='<p style="color:var(--muted);font-size:13px">Error aaya</p>';
+  }
+}
+
+function shareVideo(){
+  const text = `${current_video_title} – CineHindi pe dekhein!`;
+  if(navigator.share){
+    navigator.share({title:current_video_title,text,url:location.href});
+  } else {
+    navigator.clipboard.writeText(location.href).then(()=>showToast('Link copy ho gaya! 📋'));
+  }
+}
+
+// ===== HELPERS =====
+function skeletons(n){
+  return Array(n).fill(0).map(()=>`
+    <div class="card">
+      <div class="skeleton skel-thumb"></div>
+      <div style="padding:9px">
+        <div class="skeleton skel-line"></div>
+        <div class="skeleton skel-line short"></div>
+      </div>
+    </div>`).join('');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ===================================================
+// ===== NETFLIX COVERFLOW SLIDER =====
+// ===================================================
+let sliderVideos = [];
+let sliderIndex  = 0;
+let sliderTimer  = null;
+let isSliderPaused = false;
+const S_CLASSES = ['s-prev2','s-prev1','s-active','s-next1','s-next2'];
+
+async function loadHeroSlider(){
+  try{
+    const queries = ['hindi dubbed movie full','hindi dubbed drama series full'];
+    const results = await Promise.all(queries.map(q =>
+      fetch(`${API}?search=${encodeURIComponent(q)}&limit=24&fields=title,thumbnail_url,thumbnail_360_url,id,duration`)
+        .then(r=>r.json()).catch(()=>({list:[]}))
+    ));
+    let all = [];
+    results.forEach(d=>{
+      const filtered = (d.list||[]).filter(v=>
+        v && v.id && v.title && v.duration>=1200 &&
+        (v.thumbnail_url||v.thumbnail_360_url)
+      ).map(v=>({...v, thumbnail_url:v.thumbnail_url||v.thumbnail_360_url}));
+      all.push(...filtered.slice(0,6));
+    });
+    all = all.sort(()=>Math.random()-0.5).slice(0,8);
+    if(!all.length) return;
+    sliderVideos = all;
+    buildSlider();
+  }catch(e){ console.warn('Slider load failed:',e); }
+}
+
+function buildSlider(){
+  const track  = document.getElementById('sliderTrack');
+  const dotsEl = document.getElementById('sliderDots');
+  track.innerHTML='';
+  dotsEl.innerHTML='';
+
+  sliderVideos.forEach((v,i)=>{
+    const slide = document.createElement('div');
+    slide.className = 'hero-slide';
+    const safeId    = v.id;
+    const safeTitle = (v.title||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    const dispTitle = (v.title||'').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    slide.innerHTML = `
+      <img src="${v.thumbnail_url}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div class="hero-slide-overlay">
+        <div class="hero-slide-title">${dispTitle}</div>
+        <div class="hero-slide-meta">
+          <span class="hero-slide-badge">Hindi</span>
+          <span class="hero-slide-badge hd">HD</span>
+          <button class="hero-slide-play" onclick="openPlayer('${safeId}','${safeTitle}')">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Play Now
+          </button>
+        </div>
+      </div>`;
+    // side-card tap → navigate
+    slide.addEventListener('click', function(e){
+      if(e.target.closest('.hero-slide-play')) return;
+      if(this.classList.contains('s-next1')||this.classList.contains('s-next2')) sliderGo(1);
+      else if(this.classList.contains('s-prev1')||this.classList.contains('s-prev2')) sliderGo(-1);
+    });
+    track.appendChild(slide);
+
+    const dot = document.createElement('button');
+    dot.className = 'slider-dot';
+    dot.addEventListener('click',()=>{ sliderGoTo(i); });
+    dotsEl.appendChild(dot);
+  });
+
+  // Touch/swipe support
+  let tx=0, ty=0;
+  const sl = document.getElementById('heroSlider');
+  sl.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
+  sl.addEventListener('touchend',   e=>{
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = Math.abs(e.changedTouches[0].clientY - ty);
+    if(Math.abs(dx)>38 && dy<60){
+      dx < 0 ? sliderGo(1) : sliderGo(-1);
+    }
+  },{passive:true});
+
+  // Hover pause
+  sl.addEventListener('mouseenter',()=>isSliderPaused=true);
+  sl.addEventListener('mouseleave',()=>isSliderPaused=false);
+
+  sliderIndex = 0;
+  refreshSlider();
+  startSliderTimer();
+}
+
+function refreshSlider(){
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots   = document.querySelectorAll('.slider-dot');
+  const n      = slides.length;
+  if(!n) return;
+
+  slides.forEach((slide,i)=>{
+    slide.classList.remove(...S_CLASSES);
+    const d = ((i - sliderIndex) % n + n) % n;
+    if(d===0)            slide.classList.add('s-active');
+    else if(d===1)       slide.classList.add('s-next1');
+    else if(d===2)       slide.classList.add('s-next2');
+    else if(d===n-1)     slide.classList.add('s-prev1');
+    else if(d===n-2)     slide.classList.add('s-prev2');
+    // else → no class → opacity:0 (hidden)
+  });
+
+  dots.forEach((dot,i)=>{
+    const wasActive = dot.classList.contains('active');
+    dot.classList.toggle('active', i===sliderIndex);
+    if(i===sliderIndex && !wasActive){
+      // restart progress bar animation
+      dot.style.animation='none';
+      void dot.offsetWidth;
+      dot.style.animation='';
+    }
+  });
+}
+
+function sliderGo(dir){
+  const n = sliderVideos.length;
+  if(!n) return;
+  sliderIndex = ((sliderIndex + dir) % n + n) % n;
+  refreshSlider();
+  // restart timer
+  clearInterval(sliderTimer);
+  startSliderTimer();
+}
+
+function sliderGoTo(i){
+  sliderIndex = i;
+  refreshSlider();
+  clearInterval(sliderTimer);
+  startSliderTimer();
+}
+
+function startSliderTimer(){
+  sliderTimer = setInterval(()=>{
+    if(!isSliderPaused) sliderGo(1);
+  }, 3500);
+}
+
+// Keep old function names working (called by HTML buttons)
+function sliderNext(){ sliderGo(1);  }
+function sliderPrev(){ sliderGo(-1); }
+function goToSlide(n){ sliderGoTo(n); }
+function stopSliderTimer(){ clearInterval(sliderTimer); }
+// updateSliderPosition alias
+function updateSliderPosition(){ refreshSlider(); }
+
+// ===== INIT =====
+loadHeroSlider();
+loadGrid('featuredGrid','hindi dubbed movie full',12);
+loadGrid('dramaGrid','hindi dubbed drama series full',10);
+loadGrid('actionGrid','action thriller movie hindi dubbed full',10);
+loadGrid('southGrid','south indian hindi dubbed movie full',10);
+</script>
+
+<!-- ============ EXISTING AD SCRIPT ============ -->
+<script src="https://pl28826331.effectivegatecpm.com/7f/3f/73/7f3f73769eaecd79fc6803b0dbc80e93.js"></script>
+<script type="text/javascript" data-cfasync="false">
+/*<![CDATA[/* */
+(function(){var u=window,q="db3fd8ba2a5b8314120c2b008e92ec31",v=[["siteId",16*942+160+5265868],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],d=["d3d3LmNkbjRhZHMuY29tL1NqL2pzZWxlY3RpemUubWluLmpz","ZDNnNW92Zm5nanc5YncuY2xvdWRmcm9udC5uZXQvSkl2L1VIL3pmZWVkYmFjay5taW4uY3Nz"],k=-1,w,p,c=function(){clearTimeout(p);k++;if(d[k]&&!(1799123734000<(new Date).getTime()&&1<k)){w=u.document.createElement("script");w.type="text/javascript";w.async=!0;var n=u.document.getElementsByTagName("script")[0];w.src="https://"+atob(d[k]);w.crossOrigin="anonymous";w.onerror=c;w.onload=function(){clearTimeout(p);u[q.slice(0,16)+q.slice(0,16)]||c()};p=setTimeout(c,5E3);n.parentNode.insertBefore(w,n)}};if(!u[q]){try{Object.freeze(u[q]=v)}catch(e){}c()}})();
+/*]]>/* */
+</script>
+
+<!-- ============ NEW AD SCRIPT (ADDED) ============ -->
+<script async="async" data-cfasync="false" src="https://pl28905451.effectivegatecpm.com/8bd2d04beeb1663405ba62da77e6d12d/invoke.js"></script>
+
+</body>
+</html>
